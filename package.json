@@ -2,8 +2,15 @@
   "name": "velixs-md",
   "version": "1.0.0",
   "description": "Multi Session Whatsapp Library",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "files": [
     "dist/**/*"
   ],
@@ -27,6 +34,7 @@
     "url": "git@github.com:ilsyaa/velixs-md.git"
   },
   "devDependencies": {
-    "@types/mime": "^3.0.1"
+    "@types/mime": "^3.0.1",
+    "typescript": "^5.0.0"
   }
 }

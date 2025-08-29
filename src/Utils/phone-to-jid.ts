@@ -1,5 +1,5 @@
-import { WhatsappError } from "../Error";
-import { SendMessageTypes } from "../Types";
+import { WhatsappError } from "../Error/index.js";
+import { SendMessageTypes } from "../Types/index.js";
 
 export const phoneToJid = ({
   to,

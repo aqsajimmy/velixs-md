@@ -9,14 +9,14 @@ import pino from "pino";
 import path from "path";
 import { Boom } from "@hapi/boom";
 import fs from "fs";
-import type { MessageReceived, StartSessionParams } from "../Types";
-import { CALLBACK_KEY, CREDENTIALS, Messages, BROWSERS_DISPLAY } from "../Defaults";
+import type { MessageReceived, StartSessionParams } from "../Types/index.js";
+import { CALLBACK_KEY, CREDENTIALS, Messages, BROWSERS_DISPLAY } from "../Defaults/index.js";
 import {
   saveDocumentHandler,
   saveImageHandler,
   saveVideoHandler,
-} from "../Utils/save-media";
-import { WhatsappError } from "../Error";
+} from "../Utils/save-media.js";
+import { WhatsappError } from "../Error/index.js";
 
 const sessions: Map<string, WASocket> = new Map();
 
@@ -37,10 +37,10 @@ export const startSession = async (
     const { state, saveCreds } = await useMultiFileAuthState(
       path.resolve(CREDENTIALS.DIR_NAME, sessionId + CREDENTIALS.PREFIX)
     );
-    let browser_end = Browsers.macOS(["VelixS", "Safari", "3.0"])
+    let browser_end = Browsers.macOS("VelixS")
     switch(BROWSERS_DISPLAY.BROWSERS){
       case "macOS":
-        browser_end = Browsers.macOS(["VelixS", "Safari", "3.0"])
+        browser_end = Browsers.macOS("VelixS")
         break
       default:
           browser_end = [BROWSERS_DISPLAY.BROWSERS ?? "VelixS", "Safari", "3.0"]
